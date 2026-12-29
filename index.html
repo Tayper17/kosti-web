@@ -74,9 +74,24 @@ header b{font-size:22px;color:#ffc963}
 #msg{font-size:19px;font-style:normal;color:#f0e1c2;line-height:1.25}
 @media (max-width:480px){.plate .hand{font-size:21px}.wins small{display:none}header b{font-size:20px}}
 @media (max-height:520px){.plate{min-height:36px;padding:1px 10px;font-size:15px}.plate .hand{font-size:19px}.wins i{width:21px;height:21px;font-size:13px}#msg{font-size:15px}header{font-size:14px}header b{font-size:17px}}
+
+/* эффекты */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#banner{position:fixed;left:0;right:0;top:44%;text-align:center;pointer-events:none;z-index:4;font-size:clamp(34px,11vw,86px);font-weight:bold;font-variant:small-caps;letter-spacing:4px;opacity:0;line-height:1}
+#banner.win{color:#ffd873;text-shadow:0 0 24px #ffab2e,0 4px 0 #6a430f,0 8px 18px #000;animation:pop 2.6s ease both}
+#banner.lose{color:#b7aca4;text-shadow:0 0 18px #000,0 4px 0 #2c2421,0 8px 18px #000;animation:fall 2.8s ease both}
+#banner.draw,#banner.great{color:#eadfca;text-shadow:0 3px 0 #4a3b28,0 6px 16px #000;animation:pop 2s ease both}
+#banner.small{font-size:clamp(28px,8vw,56px)}
+@keyframes pop{0%{opacity:0;transform:scale(2.2)}14%{opacity:1;transform:scale(.94)}22%,78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-20px)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-70px)}18%{opacity:1;transform:translateY(6px) rotate(-1.5deg)}26%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(34px) rotate(2deg)}}
+#stage.shake{animation:shake .22s}
+@keyframes shake{25%{transform:translate(2px,3px)}50%{transform:translate(-3px,-1px)}75%{transform:translate(2px,-2px)}}
+@media (prefers-reduced-motion:reduce){#stage.shake{animation:none}#banner{animation:none!important;opacity:0}#banner.win,#banner.lose,#banner.draw,#banner.great{animation:fade 2.5s both!important}}
+@keyframes fade{10%,80%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas><div id="banner" aria-hidden="true"></div>
 <div id="app">
 <header><span>Кошель: <b id="money"></b></span><span>Банк: <b id="bank">0</b></span>
 <span><button class="icon" id="snd"></button> <button class="icon" id="help">Правила</button> <button class="icon" id="quit">Сдаться</button></span></header>
@@ -256,6 +271,74 @@ function knock(v){
  h.gain.setValueAtTime(v*.5,t);h.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(h).connect(AC.destination);o.start(t);o.stop(t+.11);
 }
 
+function tone(freq,at,len,vol,type){
+ if(!S.sound||!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+ o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len+.05);
+}
+const fanfare=big=>{[392,523,659,784].forEach((f,i)=>tone(f,i*.13,big?.5:.3,.12,'triangle'));
+ if(big){[523,659,784,1047].forEach(f=>tone(f,.6,1.4,.08,'triangle'));for(let i=0;i<14;i++)tone(2200+Math.random()*1800,.5+i*.09,.12,.04,'sine');}};
+const knell=big=>{for(let i=0;i<(big?3:1);i++)[110,131,263].forEach((f,k)=>tone(f,i*.8,1.6,k<2?.16:.05,'sine'));};
+const chime=()=>[880,1319,1760].forEach((f,i)=>tone(f,i*.08,.7,.07,'sine'));
+
+/* ---- эффекты поверх стола ---- */
+const fxc=$('fx'),fg=fxc.getContext('2d');
+let parts=[],fxRun=false,mood=null,fxLast=0;
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fxSize(){const k=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
+ if(fxc.width!==Math.round(w*k)||fxc.height!==Math.round(h*k)){fxc.width=w*k;fxc.height=h*k;}fg.setTransform(k,0,0,k,0,0);return [w,h];}
+function add(p){if(calm())return;parts.push(Object.assign({age:0,vx:0,vy:0,g:0,spin:0,a:0,wait:0},p));if(!fxRun){fxRun=true;fxLast=performance.now();requestAnimationFrame(fxStep);}}
+function fxStep(now){
+ const dt=Math.max(0,Math.min(.05,(now-fxLast)/1000));fxLast=now;const[w,h]=fxSize();fg.clearRect(0,0,w,h);
+ if(mood){mood.age+=dt;const k=Math.min(1,mood.age*3)*Math.max(0,Math.min(1,mood.life-mood.age));
+  if(mood.win){fg.save();fg.translate(w/2,h*.48);fg.rotate(mood.age*.35);fg.globalCompositeOperation='lighter';
+   const R=Math.hypot(w,h)*.6,gr=fg.createRadialGradient(0,0,10,0,0,R);gr.addColorStop(0,`rgba(255,200,90,${.3*k})`);gr.addColorStop(1,'rgba(255,170,40,0)');fg.fillStyle=gr;
+   for(let i=0;i<12;i++){const t=i*Math.PI/6;fg.beginPath();fg.moveTo(0,0);fg.arc(0,0,R,t,t+.22);fg.fill();}fg.restore();}
+  else{const gr=fg.createRadialGradient(w/2,h/2,Math.min(w,h)*.15,w/2,h/2,Math.hypot(w,h)*.6);gr.addColorStop(0,`rgba(10,5,8,${.3*k})`);gr.addColorStop(1,`rgba(0,0,0,${.85*k})`);fg.fillStyle=gr;fg.fillRect(0,0,w,h);}
+  if(mood.age>mood.life)mood=null;}
+ parts=parts.filter(p=>{
+  if(p.wait>0){p.wait-=dt;return true;}
+  p.age+=dt;if(p.age>p.life||p.y>h+40)return false;
+  p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.spin*dt;const q=1-p.age/p.life;
+  fg.save();fg.translate(p.x,p.y);
+  if(p.type==='dust'){fg.fillStyle=`rgba(190,160,120,${q*.3})`;fg.beginPath();fg.arc(0,0,p.r*(2-q),0,7);fg.fill();}
+  else if(p.type==='spark'){fg.globalCompositeOperation='lighter';fg.strokeStyle=`rgba(255,${180+q*60|0},90,${q})`;fg.lineWidth=p.r;fg.beginPath();fg.moveTo(0,0);fg.lineTo(-p.vx*.035,-p.vy*.035);fg.stroke();}
+  else if(p.type==='coin'){const sx=Math.abs(Math.cos(p.a))*.85+.15;fg.rotate(Math.sin(p.a*.4)*.5);fg.globalAlpha=Math.min(1,q*4);
+   fg.beginPath();fg.ellipse(0,0,p.r*sx,p.r,0,0,7);fg.fillStyle=Math.cos(p.a)>0?'#e8bc52':'#a87a28';fg.fill();fg.strokeStyle='#fff0b8';fg.lineWidth=1.5;fg.stroke();
+   fg.beginPath();fg.ellipse(0,0,p.r*sx*.55,p.r*.55,0,0,7);fg.strokeStyle='#7a5416';fg.stroke();}
+  else{fg.rotate(p.a);fg.fillStyle=`rgba(${p.c},${Math.min(1,q*3)*.8})`;fg.fillRect(-p.r,-p.r*.4,p.r*2,p.r*.8);}
+  fg.restore();return true;});
+ if(parts.length||mood)requestAnimationFrame(fxStep);else{fxRun=false;fg.clearRect(0,0,w,h);}
+}
+function fxClear(){parts=[];mood=null;$('banner').className='';fg.clearRect(0,0,innerWidth,innerHeight);}
+const onScreen=(x,y,z)=>{const r=cv.getBoundingClientRect(),p=proj(x,y,z);return [r.left+p[0],r.top+p[1]];};
+function burst(x,y,n,type,speed){for(let i=0;i<n;i++){const t=Math.random()*Math.PI*2,v=speed*(.3+Math.random()*.7);
+ add({type,x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v*(type==='dust'?.4:1)-(type==='spark'?speed*.3:0),g:type==='spark'?420:0,r:type==='dust'?2+Math.random()*4:1+Math.random()*1.6,life:.35+Math.random()*.55});}}
+function impact(d,strength){
+ const[x,y]=onScreen(d.x,0,d.z);burst(x,y,Math.round(9*strength),'dust',70);
+ if(strength>.8){burst(x,y,7,'spark',190);const st=$('stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');}
+}
+function banner(text,kind){const b=$('banner');b.className='';b.textContent=text;void b.offsetWidth;b.className=kind;}
+function celebrate(kind,final){
+ const w=innerWidth,h=innerHeight,small=final?'':' small';
+ if(kind==='win'){mood={win:true,age:0,life:final?5:2};fanfare(final);banner(final?'Победа!':'Раунд ваш','win'+small);
+  if(final)for(let i=0;i<150;i++)add({type:'coin',x:Math.random()*w,y:-30,vy:80+Math.random()*160,vx:(Math.random()-.5)*60,g:300,spin:4+Math.random()*7,r:7+Math.random()*9,life:5,wait:Math.random()*1.8});
+  burst(w/2,h*.48,final?90:35,'spark',final?520:330);}
+ else if(kind==='lose'){mood={win:false,age:0,life:final?4.5:1.8};knell(final);banner(final?'Поражение':'Раунд проигран','lose'+small);
+  for(let i=0;i<(final?170:45);i++)add({type:'ash',x:Math.random()*w,y:-10-Math.random()*40,vy:50+Math.random()*90,vx:(Math.random()-.5)*50,g:25,spin:(Math.random()-.5)*6,r:2+Math.random()*4,c:Math.random()<.12?'200,90,40':'150,140,135',life:final?5:3,wait:Math.random()*(final?2:.6)});}
+ else{banner('Ничья','draw small');chime();}
+}
+function greatRoll(side){
+ const vals=dice[side].map(d=>d.v);if(dice[side].some(d=>!d.show)||E.evaluate(vals).rank<6)return;
+ dice[side].forEach(d=>burst(...onScreen(d.x,1.2,d.z),10,'spark',150));chime();banner(E.evaluate(vals).name+'!','great small');
+}
+let shown='';
+const resultKey=()=>S.match&&(S.match.phase==='roundEnd'||S.match.phase==='over')?S.match.round+S.match.phase:'';
+function maybeCelebrate(){
+ const k=resultKey();if(k===shown)return;shown=k;if(!k)return;
+ const m=S.match,final=m.phase==='over';celebrate((final?(m.wins[0]===2?0:1):m.winner)===0?'win':m.winner<0?'draw':'lose',final);
+}
+
 /* ---- трёхмерные кости на canvas ---- */
 const cv=$('cv'),cx=cv.getContext('2d');
 let W=0,H=0,view={f:1,ox:0,oy:0},TW=12,TD=9,bg=null;
@@ -430,10 +513,10 @@ function throwDice(side,mask,values){
     d.x=j.sx+(j.tx-j.sx)*e;d.z=j.sz+(j.tz-j.sz)*e;
     d.y=HS+(k?4*hgt[k]*u*(1-u):hgt[0]*(1-u*u));
     d.M=mul(rot(j.axis,j.turn*Math.pow(1-t,2)),j.end);
-    while(j.hit<4&&t>=seg[j.hit]){knock(.5/(j.hit+1));j.hit++;}
+    while(j.hit<4&&t>=seg[j.hit]){knock(.5/(j.hit+1));if(j.hit<2)impact(d,1/(j.hit+1)+(j.hit?0:.1));j.hit++;}
     if(t<1)alive=true;else d.moving=false;
    }
-   draw();alive?requestAnimationFrame(tick):done();
+   draw();if(alive)requestAnimationFrame(tick);else{greatRoll(side);done();}
   })(t0);
  });
 }
@@ -476,9 +559,10 @@ function render(){
  if(m.phase==='answer'){t=`Соперник поднимает на ${coins(m.pending)}. Уравнять?`;button('Уравнять',()=>doAnswer(true),false,S.money<m.pending);button('Сдать раунд',()=>doAnswer(false),true);}
  if(m.phase==='reroll'){const n=[0,1,2,3,4].filter(i=>selected>>i&1).length;t='Нажмите на свои кости, которые нужно перебросить.';button(n?`Перебросить (${n})`:'Оставить все кости',doReroll);}
  if(m.phase==='aiReroll'){t='Ход соперника.';button('Продолжить',doAiReroll);}
- if(m.phase==='roundEnd'){t=m.winner<0?'Ничья. Раунд переигрывается, банк остаётся.':m.winner?'Раунд за соперником.':'Раунд за вами!';if(note)t=note+' '+t;button('Следующий раунд',()=>{E.nextRound(S);note='';save();syncDice();render();});}
- if(m.phase==='over'){const w=m.wins[0]===2;t=(note?note+' ':'')+(w?`Матч выигран! Вы забираете ${coins(m.bank)}.`:'Матч проигран. Банк забирает соперник.');button('К выбору соперника',()=>{S.match=null;note='';save();syncDice();render();});}
+ if(m.phase==='roundEnd'){t=m.winner<0?'Ничья. Раунд переигрывается, банк остаётся.':m.winner?'Раунд за соперником.':'Раунд за вами!';if(note)t=note+' '+t;button('Следующий раунд',()=>{fxClear();E.nextRound(S);note='';save();syncDice();render();});}
+ if(m.phase==='over'){const w=m.wins[0]===2;t=(note?note+' ':'')+(w?`Матч выигран! Вы забираете ${coins(m.bank)}.`:'Матч проигран. Банк забирает соперник.');button('К выбору соперника',()=>{fxClear();S.match=null;note='';save();syncDice();render();});}
  $('msg').textContent=t;
+ maybeCelebrate();
 }
 function renderMenu(){
  $('menu').classList.toggle('on',!S.match);if(S.match)return;
@@ -532,10 +616,10 @@ $('refill').onclick=()=>{S.money=200;save();render();};
 $('snd').onclick=()=>{S.sound=!S.sound;audio();save();render();};
 $('help').onclick=()=>$('rules').classList.add('on');
 $('closeRules').onclick=()=>$('rules').classList.remove('on');
-$('quit').onclick=()=>{if(!confirm('Сдаться? Внесённые ставки пропадут.'))return;gen++;busy=false;E.forfeit(S);note='';selected=0;save();syncDice();render();};
+$('quit').onclick=()=>{if(!confirm('Сдаться? Внесённые ставки пропадут.'))return;gen++;busy=false;fxClear();E.forfeit(S);note='';selected=0;save();syncDice();render();};
 let last=0;(function ambient(t){if(t-last>50&&!quietMotion()&&!dice.flat().some(d=>d.moving)){last=t;draw();}requestAnimationFrame(ambient);})(0);
 new ResizeObserver(resize).observe($('stage'));
-resize();syncDice();render();
+shown=resultKey();resize();syncDice();render();
 </script>
 <button class="btn" id="upd" hidden style="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);z-index:9">Обновить игру</button>
 <script>
