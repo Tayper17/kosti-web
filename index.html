@@ -118,6 +118,44 @@ body.tense #veil{opacity:1;animation:beat 1.25s ease-in-out infinite}
 .toggle b{flex:0 0 62px;text-align:center;border:1px solid #6a5a45;border-radius:12px;padding:3px 0;font-size:13px;opacity:.6}
 .toggle[aria-pressed=true] b{opacity:1;border-color:#c9a466;background:#4a351e;color:#f0e2c4}
 </style>
+<style id="careerCss">
+.mainbtns{max-width:340px;gap:8px}
+.mainbtns .btn{font-size:20px;min-height:48px;padding:8px 14px}
+.mainbtns .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mainbtns .two .btn{font-size:16px;padding:6px}
+#main{background:radial-gradient(circle at 18% 22%,#c9782a22 0,#0000 30%),radial-gradient(circle at 82% 70%,#c9782a1c 0,#0000 32%),#070504f2}
+#main .card{animation:warm 4.5s ease-in-out infinite}
+@keyframes warm{50%{box-shadow:inset 0 0 0 4px #080606,0 0 70px #a8641f33}}
+.overlay.on>.card{animation:enter .32s ease-out}
+#main.on>.card{animation:enter .32s ease-out,warm 4.5s ease-in-out .32s infinite}
+#career{z-index:4}
+#careerCard{max-width:560px}
+#careerCard.enter{animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.purse{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}.purse b{color:#d8b56c;font-size:18px}
+.venue{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;font-family:inherit;color:#e2d5bb;border:1px solid #7a6440;border-left-width:6px;cursor:pointer;background:#20170f}
+.venue b{display:block;font-size:19px;font-variant:small-caps;letter-spacing:1px}.venue span,.venue small{display:block;font-size:13px;line-height:1.4}.venue small{color:#c9ab72;margin-top:3px}
+.venue.v0{background:linear-gradient(100deg,#3a2a16,#1c140c)}.venue.v1{background:linear-gradient(100deg,#2e1f16,#17100c);border-color:#7d6f5a}
+.venue.v2{background:linear-gradient(100deg,#232d1c,#12170e);border-color:#8d7740}.venue.v3{background:linear-gradient(100deg,#2a2533,#131119);border-color:#a69d86}
+.venue:disabled{opacity:.5;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
+.who-card{position:relative;font-family:inherit;color:#2a1c0e;background:linear-gradient(#d9caa6,#b9a67e);border:2px solid #5a4526;box-shadow:inset 0 0 14px #6b4d2388;padding:10px 6px;cursor:pointer}
+.who-card .face{width:64px;height:64px;margin:0 auto 4px}.who-card b,.who-card span,.who-card small,.who-card i{display:block;font-size:13px}.who-card b{font-size:15px}.who-card i{color:#6e2a18;font-style:normal;letter-spacing:2px}
+.who-card em{position:absolute;top:4px;right:4px;font-size:11px;border:1px solid #6e2a18;color:#6e2a18;padding:0 4px;transform:rotate(8deg)}
+.bio .face{width:96px;height:96px;margin:0 auto 6px}
+.warn{color:#d9906a}.hint{font-size:12px!important;opacity:.75}
+.bracket{display:flex;gap:6px;overflow-x:auto;text-align:center;margin:8px 0}.bracket .col{flex:1;min-width:96px;display:flex;flex-direction:column;justify-content:space-around}
+.bracket h3{font-size:12px;font-weight:normal;color:#c9ab72}.pair{border-left:2px solid #6a5434;margin:4px 0;padding-left:3px}
+.slot{font-size:12px;border:1px solid #4a3a26;background:#17110c;padding:5px 3px;margin:2px 0;min-height:30px}.slot.you{border-color:#d8b56c;color:#f1dca8}.slot.won{background:#33261a}.slot.out{opacity:.4;text-decoration:line-through}
+.result{font-size:18px!important;color:#e6c883}
+.set{display:flex;align-items:center;gap:10px;text-align:left;border-bottom:1px solid #ffffff18;padding:8px 0}.set canvas{position:static;width:48px;height:48px;flex:0 0 auto}.set>div{flex:1}.set small,.ach small{display:block;font-size:12px;opacity:.7}.set .btn{font-size:14px;padding:6px 8px;min-width:96px}.set.on b{color:#e6c883}
+.card h3{font-weight:normal;color:#d8b56c;font-variant:small-caps;font-size:17px;margin:12px 0 6px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;text-align:left;margin:2px 0}.bar span{flex:0 0 120px}.bar i{flex:1;height:8px;background:#ffffff14}.bar u{display:block;height:100%;background:#a8894f}.bar b{flex:0 0 46px;text-align:right;font-weight:normal}
+.ach{text-align:left;border-left:4px solid #4a3a26;padding:4px 8px;margin:4px 0;opacity:.45}.ach.on{opacity:1;border-color:#c9a55a;background:#c9a55a14}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:8;background:#d9caa6;color:#2a1c0e;border:2px solid #5a4526;padding:9px 16px;font-size:15px;text-align:center;width:max-content;max-width:90%;transition:.3s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-height:700px){.mainbtns{gap:6px}.mainbtns .btn{min-height:42px;font-size:18px}#main h1{margin-bottom:4px}}
+</style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas><div id="banner" aria-hidden="true"></div>
@@ -142,11 +180,13 @@ body.tense #veil{opacity:1;animation:beat 1.25s ease-in-out infinite}
 <div class="overlay on" id="main"><div class="card">
 <h1>Трактирные кости</h1>
 <div class="mainbtns">
-<button class="btn" id="mPlay">Играть</button>
-<button class="btn alt" id="mNet">По сети</button>
-<button class="btn alt" id="mLook">Вид</button>
-<button class="btn alt" id="mSet">Настройки</button>
-<button class="btn alt" id="mExit">Выход</button>
+<button class="btn" id="mCont">Продолжить карьеру</button>
+<button class="btn alt" id="mNew">Новая карьера</button>
+<button class="btn alt" id="mQuick">Быстрая игра</button>
+<button class="btn alt" id="mPlay" hidden>Играть</button>
+<div class="two"><button class="btn alt" id="mColl">Коллекция костей</button><button class="btn alt" id="mStats">Статистика</button>
+<button class="btn alt" id="mSet">Настройки</button><button class="btn alt" id="mLook">Вид</button>
+<button class="btn alt" id="mNet">По сети</button><button class="btn alt" id="mExit">Выход</button></div>
 </div></div></div>
 <div class="overlay" id="rules"><div class="card">
 <h2>Правила</h2>
@@ -171,7 +211,7 @@ body.tense #veil{opacity:1;animation:beat 1.25s ease-in-out infinite}
 <style id="themeCss"></style>
 
 <div class="overlay" id="chronicle"><div class="card">
-<h2>Летопись</h2><div id="bookBody"></div>
+<h2>Статистика и достижения</h2><div id="bookBody"></div>
 <div class="row"><button class="btn" id="closeBook">Закрыть</button></div>
 </div></div>
 
@@ -188,10 +228,10 @@ body.tense #veil{opacity:1;animation:beat 1.25s ease-in-out infinite}
 const E=(()=>{
 const NAMES=['Без комбинации','Пара','Две пары','Тройка','Малый стрит','Большой стрит','Фулл-хаус','Каре','Пять одинаковых'];
 const OPP={
- novice:{name:'Вдова мельника',max:20},
- pro:{name:'Старый наёмник',max:80},
- sharp:{name:'Одноглазый шулер',max:110},
- legend:{name:'Молчаливый звонарь',max:200}};
+ novice:{name:'Вдова мельника',max:20,ai:{reroll:'simple',err:.2,fold:.1,raise:.85,bluff:.03,f:.1,noise:.35}},
+ pro:{name:'Старый наёмник',max:80,ai:{reroll:'best',err:.12,fold:.22,raise:.7,bluff:.05,f:.2,noise:.1}},
+ sharp:{name:'Одноглазый шулер',max:110,ai:{reroll:'best',err:0,fold:.2,raise:.62,bluff:.17,f:.35,noise:.06}},
+ legend:{name:'Молчаливый звонарь',max:200,ai:{reroll:'best',err:0,fold:.24,raise:.66,bluff:.08,f:.3,noise:.03,potOdds:true}}};
 function evaluate(d){
  const c=[0,0,0,0,0,0,0];d.forEach(v=>c[v]++);
  const g=[];for(let v=6;v>=1;v--)if(c[v])g.push([c[v],v]);
@@ -229,27 +269,34 @@ function winChance(p,a){
  let t=0;for(const[s,c]of dist)t+=bestMask(a,s).p*c;
  return t/n;
 }
+function greedyMask(d){ /* оставляет только самую большую группу: охотится за каре */
+ const r=evaluate(d).rank;if(r===4||r===5||r===6||r===8)return 0;
+ const c=v=>d.filter(x=>x===v).length,top=d.slice().sort((x,y)=>c(y)-c(x)||y-x)[0];let m=0;d.forEach((v,i)=>{if(v!==top)m|=1<<i;});return m;
+}
+function straightMask(d){ /* с четырьмя костями стрита перебрасывает пятую */
+ for(const set of[[1,2,3,4,5],[2,3,4,5,6]]){const seen=new Set();let m=0;d.forEach((v,i)=>{if(set.includes(v)&&!seen.has(v))seen.add(v);else m|=1<<i;});if(seen.size===4)return m;}
+ return null;
+}
 function aiMask(id,p,a,rng){
- if(id==='novice'){
-  if(compare(a,p)>0)return 0;
-  if(rng()<.2)return Math.floor(rng()*32);
-  return simpleMask(a);
+ const k=OPP[id].ai;
+ if(k.reroll==='best'){
+  if(k.err&&rng()<k.err)return compare(a,p)>0?0:simpleMask(a);
+  return bestMask(a,score(p)).mask;
  }
- if(id==='pro'&&rng()<.12)return compare(a,p)>0?0:simpleMask(a);
- return bestMask(a,score(p)).mask;
+ if(compare(a,p)>0)return 0;
+ if(rng()<k.err)return Math.floor(rng()*32);
+ if(k.reroll==='greedy')return greedyMask(a);
+ if(k.reroll==='straight'){const m=straightMask(a);if(m!==null&&evaluate(a).rank<3)return m;}
+ return simpleMask(a);
 }
 /* toCall: повышение игрока; cap: сколько игрок способен доплатить */
 function aiBet(id,p,a,toCall,cap,pot,rng){
- const q=winChance(p,a),max=OPP[id].max,
+ const q=winChance(p,a),max=OPP[id].max,T=OPP[id].ai,
  size=f=>Math.max(1,Math.min(cap,Math.round(max*f))),
- T={novice:{fold:.1,raise:.85,bluff:.03,f:.1,noise:.35},
-    pro:{fold:.22,raise:.7,bluff:.05,f:.2,noise:.1},
-    sharp:{fold:.2,raise:.62,bluff:.17,f:.35,noise:.06},
-    legend:{fold:.24,raise:.66,bluff:.08,f:.3,noise:.03}}[id],
  x=q+(rng()-.5)*T.noise*2,bluff=rng()<T.bluff;
  if(cap>=1&&(x>T.raise||(bluff&&toCall===0)))return {type:'raise',amount:size(T.f*(x>.85?1.6:1))};
  let need=T.fold;
- if(id==='legend')need=Math.min(.4,toCall/(pot+toCall||1)*.8);
+ if(T.potOdds)need=Math.min(.4,toCall/(pot+toCall||1)*.8);
  if(toCall>0&&x<need&&!bluff)return {type:'fold'};
  return {type:'call'};
 }
@@ -311,7 +358,7 @@ const d6=()=>{const u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]
 const five=()=>[d6(),d6(),d6(),d6(),d6()];
 let S={money:200,match:null,sound:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Number.isFinite(s.money))S=s;}catch(e){}
-const save=()=>{if(window.NETLINK)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const save=()=>{if(window.NETLINK)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(window.onSave)window.onSave();};
 let atMain=true,busy=false,selected=0,raise=0,stake=10,opp='novice',note='',gen=0;
 
 /* ---- звук: синтезированный стук кости о дерево ---- */
@@ -414,7 +461,7 @@ function renderBook(){
  $('bookBody').innerHTML='<table class="stats">'+row('Выиграно матчей',t.wins)+row('Проиграно матчей',t.losses)+row('Выиграно раундов',t.rounds)+
   row('Лучшая комбинация',t.best?`${t.best.name} (${t.best.dice.join(' ')})`:'пока нет')+row('Самый крупный банк',t.bank?coins(t.bank):'пока нет')+
   row('Побед подряд сейчас',t.streak)+row('Лучшая серия',t.record)+'</table><p><b>Победы : поражения</b></p><table class="stats">'+
-  Object.entries(E.OPP).map(([id,o])=>row(o.name,(t.by[id]||[0,0]).join(' : '))).join('')+'</table>';
+  Object.entries(E.OPP).filter(x=>!x[1].career).map(([id,o])=>row(o.name,(t.by[id]||[0,0]).join(' : '))).join('')+'</table>';
 }
 
 /* ---- кубок ---- */
@@ -445,6 +492,7 @@ const AGAIN={
 function greet(){
  const id=S.match.opp,last=(stats().last||{})[id];if(!last)return say('hello');
  if(S.talk===false)return;
+ if(!AGAIN[id])return say('hello');
  const v=AGAIN[id][last],b=$('bubble');b.textContent=v[Math.floor(Math.random()*v.length)];b.classList.add('on');spokeAt=performance.now();
  clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>b.classList.remove('on'),4200);
 }
@@ -586,11 +634,11 @@ header{border-bottom-color:#343d42}header b{color:#c3cbca;text-shadow:0 1px 2px 
 .opps button{background:#0c0f11;border-color:#343d42;color:#b4bab9}.opps button[aria-pressed=true]{border-color:#c3cbca;background:#1a2124;box-shadow:none}
 #banner.win{color:#cdd4d3;text-shadow:0 4px 0 #1c130c,0 8px 20px #000}`}
 };
-const theme=()=>THEMES[S.theme]||THEMES.gold;
+const theme=()=>THEMES[window.venueTheme||S.theme]||THEMES.gold;
 function applyTheme(){$('themeCss').textContent=theme().css;resize();render();}
 function renderThemes(){
  const box=$('themeList');box.textContent='';
- for(const[id,t]of Object.entries(THEMES)){const b=document.createElement('button');
+ for(const[id,t]of Object.entries(THEMES)){if(t.venue)continue;const b=document.createElement('button');
   b.innerHTML=`<span style="display:block;height:34px;margin:0 6px 6px;border:1px solid #0008;background:${t.swatch}"></span>${t.name}`;
   b.setAttribute('aria-pressed',THEMES[id]===theme());b.onclick=()=>{S.theme=id;save();applyTheme();renderThemes();};box.append(b);}
 }
@@ -863,7 +911,7 @@ function drawDie(d,sel,side){
  poly(cx,sh);cx.fillStyle=`rgba(0,0,0,${Math.max(.12,.42-(c[1]-HS)*.08)})`;cx.fill();
  if(sel){const r=[];for(let i=0;i<24;i++){const t=i/24*Math.PI*2;r.push(proj(d.x+Math.cos(t)*.92,0,d.z+Math.sin(t)*.92));}
   cx.save();cx.shadowColor=theme().select[0];cx.shadowBlur=6;cx.strokeStyle=theme().select[1];cx.lineWidth=3;poly(cx,r);cx.stroke();cx.restore();}
- const cam=[0,DIST*SP,DIST*CP],base=theme().dice[side];
+ const cam=[0,DIST*SP,DIST*CP],skin=side===0&&window.diceSkin?window.diceSkin():null,base=skin?skin.base:theme().dice[side];
  for(const[n,u,v,val]of FACES){
   const N=app(d.M,n),U=app(d.M,u),V=app(d.M,v),F=c.map((x,i)=>x+N[i]*HS);
   if(N[0]*(cam[0]-F[0])+N[1]*(cam[1]-F[1])+N[2]*(cam[2]-F[2])<=0)continue;
@@ -873,9 +921,9 @@ function drawDie(d,sel,side){
   const rr=[];for(const[a,b,s]of[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]])for(let i=0;i<=4;i++){const t=(s+i/4)*Math.PI/2;rr.push(P(a*.72+Math.cos(t)*.24,b*.72+Math.sin(t)*.24));}
   poly(cx,rr);cx.fillStyle=col(1);cx.fill();
   cx.strokeStyle=side?'rgba(225,185,130,.3)':'rgba(90,60,35,.45)';cx.lineWidth=1;cx.stroke();
-  line(cx,[P(-.82,-.2+val*.07),P(-.45,-.05),P(-.38,.22),P(-.12,.36)]);
+  if(skin)window.decorateFace(cx,P,skin,val,lit);else line(cx,[P(-.82,-.2+val*.07),P(-.45,-.05),P(-.38,.22),P(-.12,.36)]);
   for(const[a,b]of PIPS[val]){const q=[];for(let i=0;i<10;i++){const t=i/10*Math.PI*2;q.push(P(a*.5+Math.cos(t)*.17,b*.5+Math.sin(t)*.17));}
-   poly(cx,q);cx.save();cx.fillStyle=theme().pips[side];cx.fill();cx.restore();}
+   poly(cx,q);cx.save();cx.fillStyle=skin?skin.pip:theme().pips[side];cx.fill();cx.restore();}
  }
 }
 function draw(){
@@ -912,7 +960,7 @@ function throwDice(side,mask,values){
  const jobs=[];
  for(let i=0;i<5;i++)if(mask>>i&1){
   const d=dice[side][i],[tx,tz]=home(side,i),end=orient(values[i]);
-  jobs.push({d,end,tx,tz,sx:(rng()-.5)*3+(side?2:-2),sz:side?-TD/2:TD/2,delay:rng()*140,dur:1000+rng()*350,axis:[rng()-.5,rng()-.5,rng()-.5],turn:9+rng()*7,hit:0});
+  jobs.push({d,end,tx,tz,sx:(rng()-.5)*(side?3:1.6)+(side?2:0),sz:side?-TD/2:TD/2,delay:rng()*140,dur:1000+rng()*350,axis:[rng()-.5,rng()-.5,rng()-.5],turn:9+rng()*7,hit:0});
   d.v=values[i];d.show=true;d.moving=true;
  }
  if(!jobs.length)return Promise.resolve();
@@ -986,7 +1034,7 @@ function renderMenu(){
  $('menu').classList.toggle('on',!atMain&&!S.match);if(S.match)return;
  $('menuMoney').textContent=coins(S.money);
  const box=$('opps');box.textContent='';
- for(const[id,o]of Object.entries(E.OPP)){const b=document.createElement('button');b.innerHTML=`${WHO[id].art}${o.name}<small class="who">${WHO[id].about}</small><small>ставка до ${o.max}</small>`;b.setAttribute('aria-pressed',id===opp);b.onclick=()=>{opp=id;renderMenu();};box.append(b);}
+ for(const[id,o]of Object.entries(E.OPP).filter(x=>!x[1].career)){const b=document.createElement('button');b.innerHTML=`${WHO[id].art}${o.name}<small class="who">${WHO[id].about}</small><small>ставка до ${o.max}</small>`;b.setAttribute('aria-pressed',id===opp);b.onclick=()=>{opp=id;renderMenu();};box.append(b);}
  const max=Math.min(E.OPP[opp].max,S.money);stake=Math.max(Math.min(1,max),Math.min(stake,max));
  $('stake').textContent=stake;$('start').disabled=stake<1;$('refill').style.display=S.money<200?'':'none';
 }
@@ -1070,10 +1118,381 @@ let last=0;(function ambient(t){if(t-last>50&&!quietMotion()&&!dice.flat().some(
 new ResizeObserver(resize).observe($('stage'));
 shown=resultKey();$('themeCss').textContent=theme().css;resize();syncDice();render();
 </script>
+<!--career-ui--><div class="overlay" id="career"><div class="card" id="careerCard"></div></div>
+<div class="overlay" id="coll"><div class="card"><h2>Коллекция костей</h2><p>В кошеле карьеры: <b id="collMoney"></b></p><div id="collList"></div><p class="hint">Наборы меняют только внешний вид ваших костей.</p><div class="row"><button class="btn" id="closeColl">Готово</button></div></div></div>
+<div id="toast" role="status"></div><!--/career-ui-->
+<script id="career">
+/* ===== Карьера, заведения, турниры, коллекция, достижения ===== */
+(()=>{
+const CKEY='tavern-career-v1';
+/* ---- портреты новых соперников: собираются из деталей ---- */
+function face(o){
+ const skin=o.skin||'#bd9270';let s=`<path d="M7 64q5-22 25-22t25 22z" fill="${o.cloth}"/>`;
+ if(o.long)s+=`<path d="M15 52Q10 10 32 9t17 43z" fill="${o.hair}"/>`;
+ s+=`<ellipse cx="32" cy="30" rx="12.5" ry="15.5" fill="${skin}"/>`;
+ if(o.hair&&!o.bald)s+=`<path d="M19 27Q18 11 32 12t13 15q-7-9-13-8t-13 8z" fill="${o.hair}"/>`;
+ if(o.beard)s+=`<path d="M20 34q1 ${o.beard} 12 ${o.beard}t12-${o.beard}q-6 7-12 4-6 3-12-4z" fill="${o.hair}"/>`;
+ s+='<path d="M24 28h6M34 28h6" stroke="#20120c" stroke-width="2.2"/><path d="M32 30l-2 6h4" stroke="#00000055" fill="none"/>';
+ s+=`<path d="M28 ${o.smile?40:41}q4 ${o.smile?3:0} 8 0" stroke="#6a332b" stroke-width="1.7" fill="none"/>`;
+ const hat={cap:`<path d="M19 21q2-14 13-14t13 14z" fill="${o.hatc}"/><path d="M17 21h30" stroke="${o.hatc}" stroke-width="3"/>`,
+  brim:`<ellipse cx="32" cy="19" rx="23" ry="5" fill="${o.hatc}"/><path d="M22 19q0-13 10-13t10 13z" fill="${o.hatc}"/>`,
+  hood:`<path d="M13 46Q9 7 32 6t19 40l-6-6q4-27-13-27T19 40z" fill="${o.hatc}"/>`,
+  fur:`<path d="M17 21q0-15 15-15t15 15z" fill="${o.hatc}"/><path d="M16 21h32" stroke="#6d5843" stroke-width="6" stroke-linecap="round"/>`,
+  veil:`<path d="M16 50Q9 8 32 7t16 43q-2-30-5-33-11-6-22 0-3 3-5 33z" fill="${o.hatc}"/><path d="M21 17q11-6 22 0" stroke="#c2a35c" stroke-width="2.5" fill="none"/>`,
+  band:`<path d="M19 21q13-6 26 0" stroke="${o.hatc}" stroke-width="4" fill="none"/>`}[o.hat];
+ if(hat)s+=hat;
+ if(o.scar)s+='<path d="M38 20l4 17" stroke="#7a3b32" stroke-width="1.6"/>';
+ if(o.glass)s+='<circle cx="27" cy="29" r="4.5" fill="none" stroke="#8a7445" stroke-width="1.3"/><circle cx="37" cy="29" r="4.5" fill="none" stroke="#8a7445" stroke-width="1.3"/>';
+ if(o.ring)s+='<circle cx="45" cy="37" r="2.6" fill="none" stroke="#c2a35c" stroke-width="1.6"/>';
+ if(o.chain)s+='<path d="M22 49q10 12 20 0" stroke="#c2a35c" stroke-width="2.5" fill="none"/>';
+ return svg(s);
+}
+const lines=t=>{const k=['hello','raise','call','fold','win','lose','draw','won','lost'],o={};t.split('|').forEach((x,i)=>o[k[i]]=x.split('^'));return o;};
+
+/* ---- соперники: venue, ставки, мастерство, стратегия ---- */
+const P=(reroll,err,fold,raise,bluff,f,noise,potOdds)=>({reroll,err,fold,raise,bluff,f,noise,potOdds});
+const CHAR={
+ /* деревенская корчма */
+ shepherd:{v:0,name:'Тимоха',nick:'Свистун',role:'Пастух',min:2,max:8,skill:1,temper:'Беспечный',style:'Бросает наудачу, пасовать не умеет',
+  bio:'Пасёт деревенское стадо и свистит так, что слышно за рекой. В кости играет на то, что дала хозяйка за работу.',ai:P('simple',.5,0,.9,.06,.3,.4),
+  face:{cloth:'#4b4a2e',hair:'#9a7440',hat:'brim',hatc:'#6a5330',smile:1},lines:'О, новенький! Садись, место нагрето.|Эх, была не была!|А давай!|Ну и ладно, коровы ждут.|Свистнул и выиграл!|Ничего, молоко ещё не продано.|Поровну, как краюху.|Вот это пастушье счастье!|Придётся у хозяйки просить вперёд.'},
+ novice:{v:0,nick:'Мука',role:'Вдова мельника',title:'Агата',min:3,max:20,skill:1,temper:'Сомневающаяся',style:'Держит только совпавшие кости, редко повышает',
+  bio:'После смерти мужа сама держит мельницу. Играет по вечерам, чтобы скопить на новый жёрнов.'},
+ smith:{v:0,name:'Гордей',nick:'Наковальня',role:'Кузнец',min:4,max:15,skill:2,temper:'Упрямый',style:'Охотится за каре, ломая вторую пару; не отступает',
+  bio:'Кузнец с тяжёлой рукой и тяжёлым нравом. Считает, что пас придумали люди без хребта.',ai:P('greedy',.12,.03,.8,.05,.35,.2),
+  face:{cloth:'#3b2a22',hair:'#2a1d16',beard:17,hat:'band',hatc:'#5a2a1c'},lines:'Садись. Железо стынет.|Бью сильнее.|Держу.|Тьфу. Забирай.|Вот так куют победу.|Крепко ударил.|Металл на металл.|Приходи подковы покупать.|Крепкая у тебя рука.'},
+ /* придорожный трактир */
+ pro:{v:1,nick:'Шрам',role:'Старый наёмник',title:'Бран',min:15,max:80,skill:3,temper:'Расчётливый',style:'Считает шансы, пасует слабую руку',
+  bio:'Прошёл три войны и ни разу не поставил больше, чем мог потерять.'},
+ peddler:{v:1,name:'Злата',nick:'Безмен',role:'Торговка',min:10,max:40,skill:2,temper:'Прижимистая',style:'Бережёт монеты: пасует часто, повышает только наверняка',
+  bio:'Возит ткани между ярмарками. Каждую монету взвешивает дважды.',ai:P('best',.25,.38,.86,0,.3,.08),
+  face:{cloth:'#4a2f3a',hair:'#3a2418',long:1,hat:'cap',hatc:'#6b3a2c',ring:1,smile:1},lines:'Играем, только без долгов.|Тут уж верное дело.|Так и быть.|Нет, товар дороже.|Прибыль!|Убыток, убыток…|Ни себе, ни людям.|Хороший торг вышел.|Разорил бедную женщину.'},
+ pilgrim:{v:1,name:'Илларион',nick:'Посох',role:'Странник',min:8,max:35,skill:2,temper:'Мечтательный',style:'Всегда тянется к стриту',
+  bio:'Идёт к дальним святыням уже седьмой год. Говорит, что дороги ровные, как стрит.',ai:P('straight',.1,.12,.78,.08,.3,.25),
+  face:{cloth:'#4c463a',hair:'#8b8577',beard:22,hat:'hood',hatc:'#5a5244'},lines:'Мир тебе, путник.|Дорога зовёт выше.|Пройду и этот поворот.|Не моя тропа.|Ровная вышла дорога.|Свернул не туда.|Два пути сошлись.|Есть теперь на что идти дальше.|Что ж, пойду налегке.'},
+ hunter:{v:1,name:'Рута',nick:'Силок',role:'Охотница',min:12,max:55,skill:3,temper:'Терпеливая',style:'Заманивает: редко повышает, но бьёт крупно',
+  bio:'Ставит силки на пушного зверя и на самонадеянных игроков.',ai:P('best',.08,.2,.82,.02,.7,.04),
+  face:{cloth:'#2f3a2a',hair:'#6a3c22',long:1,hat:'hood',hatc:'#33402c',scar:1},lines:'Не спеши. Зверь не любит шума.|Попался.|Подожду.|Ушёл след.|Силок затянулся.|Ловко вывернулся.|Оба в засаде.|Шкура твоя, кошель мой.|Сегодня добыча ты не моя.'},
+ /* купеческий двор */
+ sharp:{v:2,nick:'Кривой глаз',role:'Одноглазый шулер',title:'Яков',min:30,max:110,skill:4,temper:'Наглый',style:'Блефует и давит ставками',
+  bio:'Глаз потерял в споре о честности. С тех пор играет честно и очень нагло.'},
+ jeweler:{v:2,name:'Сабир',nick:'Огранка',role:'Ювелир',min:40,max:150,skill:4,temper:'Педантичный',style:'Почти без ошибок, платит по шансам банка',
+  bio:'Гранит камни для знатных домов. Не любит ни спешки, ни кривых углов.',ai:P('best',.04,.2,.68,.04,.35,.03,true),
+  face:{cloth:'#27303f',hair:'#1c1512',beard:12,hat:'cap',hatc:'#53202a',glass:1,chain:1,skin:'#a97b56'},lines:'Прошу. Без суеты.|Оценю это дороже.|Согласен с ценой.|Камень с трещиной, оставлю.|Чистая работа.|Изящно.|Равный вес.|Благодарю за партию.|Вы хороший мастер.'},
+ captain:{v:2,name:'Фрида',nick:'Шквал',role:'Капитанша',min:40,max:180,skill:4,temper:'Отчаянная',style:'Повышает часто и помногу, рискует',
+  bio:'Водила купеческие ладьи там, где другие поворачивали назад.',ai:P('best',.1,.1,.52,.22,.6,.12),
+  face:{cloth:'#1f2f36',hair:'#b08a50',long:1,hat:'brim',hatc:'#20262a',scar:1,ring:1},lines:'Поднять паруса!|Полный вперёд!|Держим курс.|Рифы. Отворачиваю.|Попутный ветер!|Пробоина…|Штиль.|Трюм полон.|Списываю на шторм.'},
+ lender:{v:2,name:'Прохор',nick:'Резоимец',role:'Меняла',min:35,max:140,skill:3,temper:'Осторожный',style:'Много пасует перед повышением, копит преимущество',
+  bio:'Даёт в рост половине посада и помнит каждый долг.',ai:P('best',.1,.45,.72,.02,.25,.08),
+  face:{cloth:'#30261c',bald:1,hair:'#6d655a',beard:14,hat:'cap',hatc:'#2a2a24',glass:1},lines:'Условия знаете. Садитесь.|С процентом.|Принято под запись.|Риск не окупается.|В приход.|В расход… неприятно.|Сальдо нулевое.|С вами приятно иметь дело.|Я это запишу.'},
+ /* княжеские палаты */
+ lady:{v:3,name:'Милослава',nick:'Стужа',role:'Боярыня',min:100,max:400,skill:4,temper:'Холодная',style:'Не блефует, повышает только сильную руку',
+  bio:'Держит вотчину железной рукой. Улыбается редко и только чужим проигрышам.',ai:P('best',.03,.3,.74,0,.6,.02,true),
+  face:{cloth:'#3a1822',hair:'#2a1a14',hat:'veil',hatc:'#5a1c2a',chain:1,skin:'#d0ae93'},lines:'Извольте.|Выше.|Пусть так.|Не стоит моих усилий.|Как и следовало.|Любопытно.|Повторим.|Можете быть свободны.|Вы меня удивили.'},
+ scribe:{v:3,name:'Феофан',nick:'Перо',role:'Княжий дьяк',min:120,max:450,skill:5,temper:'Хитрый',style:'Мешает точный расчёт с редким блефом',
+  bio:'Пишет княжьи грамоты и знает, кто кому и сколько должен.',ai:P('best',.02,.2,.64,.12,.4,.03,true),
+  face:{cloth:'#1c2233',hair:'#8d867a',beard:19,hat:'fur',hatc:'#1c1a22',chain:1},lines:'Запишем начало.|Дописываю ставку.|Скреплено.|Вычёркиваю.|Так и внесём в книгу.|Помарка вышла.|Поровну, так и пишем.|Дело закрыто в мою пользу.|Сей исход записывать не стану.'},
+ legend:{v:3,nick:'Колокол',role:'Молчаливый звонарь',title:'Савва',min:100,max:200,skill:5,temper:'Молчаливый',style:'Почти не ошибается, платит по шансам банка',
+  bio:'Звонил на дворцовой звоннице сорок лет. Считает удары и броски без ошибок.'},
+ master:{v:3,name:'Радомир',nick:'Седой',role:'Первый игрок княжества',min:150,max:600,skill:5,temper:'Невозмутимый',style:'Безошибочный переброс и переменчивый нрав в ставках',
+  bio:'Никто не помнит, когда он проигрывал турнир. Учил играть самого князя.',ai:P('best',0,.22,.6,.1,.45,.02,true),
+  face:{cloth:'#26231c',hair:'#d6d2c4',beard:24,hat:'band',hatc:'#b99d5c',chain:1},lines:'Наконец-то. Покажи, чему научился.|Проверим твою твёрдость.|Вижу.|Мудрость в отступлении.|Ещё рано тебе.|Достойный бросок.|Равные за равным столом.|Возвращайся сильнее.|Теперь первый ты.'}};
+for(const[id,c]of Object.entries(CHAR)){
+ if(!E.OPP[id]){E.OPP[id]={name:`${c.name} «${c.nick}»`,max:c.max,ai:c.ai,career:true};WHO[id]={about:c.role,art:face(c.face),say:lines(c.lines)};}
+}
+const fullName=id=>{const c=CHAR[id];return `${c.title||c.name} «${c.nick}»`;};
+
+/* ---- заведения ---- */
+const VENUES=[
+ {name:'Деревенская корчма',about:'Сальные свечи, запах хлеба и мокрых сапог.',need:{wins:0,rep:0,money:0},theme:'v0'},
+ {name:'Придорожный трактир',about:'Наёмники, торговцы и все, кому не спится в дороге.',need:{wins:4,rep:30,money:60},theme:'v1'},
+ {name:'Купеческий двор',about:'Зелёное сукно, весы и кошели потолще.',need:{wins:12,rep:120,money:150},theme:'v2'},
+ {name:'Княжеские палаты',about:'Тёмный камень, серебро и лучшие игроки княжества.',need:{wins:24,rep:320,money:500},theme:'v3'}];
+const G=THEMES.gold,css=(bg,a,b,line)=>`html,body{background:radial-gradient(ellipse at 50% 45%,${bg} 0,#0b0806 65%,#040303 100%)}.plate{background:linear-gradient(${a},${b});border-color:${line}}.card{border-color:${line}}`;
+THEMES.v0={...G,venue:true,name:'Корчма',wood:()=>[30,30,15],center:'none',decor:'mug',tray:['#33261a','#2b2016'],rim:'#7a633f88',css:css('#2c2114','#32261a','#1a130c','#7d6238')};
+THEMES.v1={...G,venue:true,name:'Трактир',wood:()=>[18,26,10],center:'coins',lantern:true,css:css('#221a13','#2b2016','#17100b','#73644e')};
+THEMES.v2={...G,venue:true,name:'Двор',wood:()=>[125,16,9],center:'none',decor:'scales',tray:['#1f251a','#1a2016'],rim:'#9a7c3f99',stitch:'#b59a5a55',css:css('#1a2016','#222a1c','#11160d','#8d7740')};
+THEMES.v3={...G,venue:true,name:'Палаты',wood:()=>[220,9,11],stone:true,center:'none',decor:'crest',tray:['#1f1a24','#1a1620'],rim:'#a9a49a99',stitch:'#c9c2ae55',dice:[[204,196,178],[62,40,48]],wax:['#4a4339','#cfc6ad','#3a342b','#e3dac2'],css:css('#1e1b22','#26222c','#121016','#9c927c')};
+
+/* предметы посреди стола */
+const baseTable=makeTable;
+makeTable=function(k){
+ baseTable(k);const d=theme().decor;if(!d)return;const g=bg.getContext('2d'),u=Math.min(1,TD*.1);
+ const disc=(x,z,r,y,fill,stroke)=>{poly(g,circle(x,z,r,y));g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}};
+ const L=(a,b,c,w)=>{g.strokeStyle=c;g.lineWidth=w;line(g,[proj(...a),proj(...b)]);},w=Math.max(2,view.f*.004);
+ if(d==='mug'){for(let y=0;y<.62;y+=.04)disc(-.7*u,0,.34*u,y,y%.24<.05?'#2f2a26':'#5a3d22');disc(-.7*u,0,.34*u,.64,'#6d4c2b','#2b1c0f');disc(-.7*u,0,.26*u,.65,'#1a0f08');
+  disc(.55*u,.05,.55*u,.03,'#8a6b3c','#4a3418');disc(.55*u,.05,.36*u,.14,'#a9874e','#5a3f1c');for(let i=0;i<5;i++)L([.3*u+i*.12*u,.17,-.12*u],[.36*u+i*.12*u,.17,.2*u],'#6b4a22aa',1.2);}
+ if(d==='scales'){disc(0,.05,.3*u,.02,'#3a2e16','#9a7c3f');L([0,0,0],[0,.9,0],'#a98a48',w*1.6);L([-.9*u,.9,0],[.9*u,.9,0],'#a98a48',w);
+  for(const e of[-1,1]){L([e*.9*u,.9,0],[e*1.15*u,.25,0],'#7a6434',1);L([e*.9*u,.9,0],[e*.65*u,.25,0],'#7a6434',1);disc(e*.9*u,0,.32*u,.25,'#8a7038','#c9ab66');}
+  for(let i=0;i<4;i++)disc(.9*u,0,.11*u,.28+i*.04,'#b99a52','#5e4a20');}
+ if(d==='crest'){const r=Math.min(1.2,TD*.12);g.strokeStyle='#b5ab9088';g.lineWidth=1.4;for(const k2 of[1,.88]){poly(g,circle(0,0,r*k2));g.stroke();}
+  const T=(x,z)=>proj(x*r,0,z*r);poly(g,[[-.42,.55],[-.42,-.25],[-.56,-.25],[-.56,-.55],[-.34,-.55],[-.34,-.4],[-.11,-.4],[-.11,-.55],[.11,-.55],[.11,-.4],[.34,-.4],[.34,-.55],[.56,-.55],[.56,-.25],[.42,-.25],[.42,.55]].map(q=>T(...q)));g.fillStyle='#9d947c55';g.fill();g.stroke();
+  poly(g,[[-.13,.55],[-.13,.12],[0,-.02],[.13,.12],[.13,.55]].map(q=>T(...q)));g.fillStyle='#0d0b10';g.fill();}
+};
+
+/* ---- коллекция костей ---- */
+const SETS={
+ table:{name:'Трактирные',about:'Кости заведения, как раньше.',price:0},
+ wood:{name:'Простые деревянные',about:'Вырезаны из грушевого полена.',price:0,base:[150,103,62],pip:'#24140a'},
+ bone:{name:'Костяные',about:'Гладкие, чуть пожелтевшие.',price:80,base:[218,206,176],pip:'#3a1a10'},
+ carved:{name:'Резные',about:'Орех с резной каймой.',price:300,base:[108,74,48],pip:'#e3d2a8',earn:'village_all'},
+ metal:{name:'С металлическими вставками',about:'Тёмный дуб, железные уголки.',price:800,base:[78,62,50],pip:'#d8cfb8',earn:'streak7'},
+ merchant:{name:'Купеческие',about:'Зелёный камень в латуни.',price:1800,base:[66,96,76],pip:'#f0e4bc'},
+ prince:{name:'Княжеские',about:'Тёмный гранат и серебро.',price:4500,base:[96,32,44],pip:'#e8e2d0'},
+ tourney:{name:'Редкие турнирные',about:'Морёное дерево с серебряной звездой. Только за победу в турнире на восьмерых.',price:null,base:[44,40,38],pip:'#d9d5c6',earn:'cup8'}};
+window.decorateFace=(g,P,skin,val,lit)=>{
+ const id=skin.id,tone=(c,a=1)=>`rgba(${c.map(v=>Math.min(255,v*(lit||1))|0)},${a})`,path=(q,fill,stroke,w)=>{g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(fill){g.closePath();g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=w||1;g.stroke();}};
+ const frame=(k,c,w)=>path([P(-k,-k),P(k,-k),P(k,k),P(-k,k),P(-k,-k)],null,c,w);
+ const corners=(c,k)=>{for(const a of[-1,1])for(const b of[-1,1])path([P(a*.9,b*.9),P(a*(.9-k),b*.9),P(a*.9,b*(.9-k))],c);};
+ if(id==='wood')for(let i=-2;i<=2;i++)path([P(-.8,i*.3+.05),P(-.2,i*.3-.04),P(.3,i*.3+.06),P(.8,i*.3)],null,'rgba(60,32,14,.35)');
+ if(id==='bone'){path([P(-.82,-.2+val*.07),P(-.45,-.05),P(-.38,.22),P(-.12,.36)],null,'rgba(100,70,40,.45)');path([P(.8,.35),P(.55,.5),P(.5,.82)],null,'rgba(100,70,40,.35)');}
+ if(id==='carved'){frame(.74,'rgba(30,16,8,.7)',1.6);for(let i=-3;i<=3;i++)for(const b of[-.83,.83])path([P(i*.2-.07,b),P(i*.2,b-.06),P(i*.2+.07,b),P(i*.2,b+.06)],'rgba(30,16,8,.65)');}
+ if(id==='metal'){corners(tone([150,146,138]),.45);frame(.9,tone([120,116,110],.8),1.4);}
+ if(id==='merchant'){frame(.88,tone([190,156,80]),2);frame(.74,tone([190,156,80],.7),1);corners(tone([200,168,90]),.24);}
+ if(id==='prince'){frame(.86,tone([206,204,196]),1.6);corners(tone([206,204,196]),.3);for(const[a,b]of[[0,-.86],[.86,0],[0,.86],[-.86,0]])path([P(a-.09,b),P(a,b-.09),P(a+.09,b),P(a,b+.09)],tone([206,204,196]));}
+ if(id==='tourney'){frame(.92,tone([196,196,190]),2.4);const q=[];for(let i=0;i<16;i++){const t=i*Math.PI/8,r=i%2?.5:.86;q.push(P(Math.cos(t)*r,Math.sin(t)*r));}q.push(q[0]);path(q,null,tone([190,188,176],.45),1);}
+};
+window.diceSkin=()=>{const id=C&&C.skin||S.skin;return id&&id!=='table'&&SETS[id]?{id,...SETS[id]}:null;};
+
+/* ---- сохранение и отдельный кошелёк карьеры ---- */
+const fresh=()=>({v:1,money:30,match:null,rep:0,wins:0,losses:0,unlocked:1,venue:0,beaten:{},tour:null,chores:0,stake:0,peak:30});
+let C=null;
+try{const raw=localStorage.getItem(CKEY);if(raw){const c=JSON.parse(raw);if(c&&Number.isFinite(c.money))C={...fresh(),...c};else localStorage.setItem(CKEY+'-broken',raw);}}catch(e){}
+const quick={money:S.money,match:S.match};
+let mode='quick',view='hub',pick=null;
+for(const k of['money','match'])Object.defineProperty(S,k,{enumerable:true,configurable:true,get:()=>mode==='career'?C[k]:quick[k],set:v=>{(mode==='career'?C:quick)[k]=v;}});
+Object.defineProperty(S,'toJSON',{configurable:true,value(){return {...this,money:quick.money,match:quick.match};}});
+window.onSave=()=>{if(C&&!window.NETMODE)try{localStorage.setItem(CKEY,JSON.stringify(C));}catch(e){}};
+const st=()=>{const t=stats();t.combos=t.combos||[0,0,0,0,0,0,0,0,0];t.maxMoney=t.maxMoney||0;t.bigWin=t.bigWin||0;t.cups=t.cups||0;t.cups8=t.cups8||0;t.cupIds=t.cupIds||{};t.clean=t.clean||0;t.hard=t.hard||0;return t;};
+S.got=S.got||{};S.own=S.own||{table:1,wood:1};
+
+/* ---- достижения ---- */
+const beatenIn=v=>Object.keys(CHAR).filter(id=>CHAR[id].v===v).every(id=>C&&C.beaten[id]);
+const beatN=()=>C?Object.keys(C.beaten).length:0;
+const ACH=[
+ ['first','Первая кровля','Выиграть первый матч',t=>t.wins>=1],['w10','Завсегдатай','Выиграть 10 матчей',t=>t.wins>=10],['w25','Бывалый','Выиграть 25 матчей',t=>t.wins>=25],['w60','Старожил столов','Выиграть 60 матчей',t=>t.wins>=60],
+ ['streak3','Три кряду','3 победы подряд',t=>t.record>=3],['streak7','Семь кряду','7 побед подряд',t=>t.record>=7],['clean','Всухую','5 матчей со счётом 2:0',t=>t.clean>=5],['hard','Упрямец','5 побед со счётом 2:1',t=>t.hard>=5],
+ ['full','Полный дом','Собрать фулл-хаус',t=>t.combos[6]>0],['four','Четверо в ряд','Собрать каре',t=>t.combos[7]>0],['five','Чудо за столом','Пять одинаковых',t=>t.combos[8]>0],['straights','Ровная дорога','Оба стрита',t=>t.combos[4]>0&&t.combos[5]>0],
+ ['m100','Звонкий кошель','Накопить 100 талеров в карьере',t=>t.maxMoney>=100],['m1000','Зажиточный','Накопить 1000 талеров',t=>t.maxMoney>=1000],['m5000','Казначей','Накопить 5000 талеров',t=>t.maxMoney>=5000],['big','Крупный куш','Выиграть за матч 200 талеров',t=>t.bigWin>=200],
+ ['road','В дорогу','Открыть придорожный трактир',()=>C&&C.unlocked>=2],['yard','Свой среди купцов','Открыть купеческий двор',()=>C&&C.unlocked>=3],['palace','Зван к князю','Открыть княжеские палаты',()=>C&&C.unlocked>=4],
+ ['village_all','Гроза корчмы','Победить всех в корчме',()=>beatenIn(0)],['beat8','Известное имя','Победить 8 разных соперников',()=>beatN()>=8],['beatall','Мастер костей','Победить всех соперников',()=>beatN()>=Object.keys(CHAR).length],
+ ['cup','Первый кубок','Выиграть турнир',t=>t.cups>=1],['cup8','Восьмеро пали','Выиграть турнир на восьмерых',t=>t.cups8>=1],['cups4','Все кубки','Выиграть все четыре турнира',t=>Object.keys(t.cupIds).length>=4],
+ ['buy','Обнова','Получить новый набор костей',()=>Object.keys(S.own).length>=3],['coll','Собиратель','Четыре новых набора',()=>Object.keys(S.own).length>=6],['collall','Полный ларец','Все наборы костей',()=>Object.keys(S.own).length>=Object.keys(SETS).length]];
+const toasts=[];let toasting=false;
+function toast(text){toasts.push(text);if(toasting)return;toasting=true;(function next(){const t=toasts.shift(),e=$('toast');if(!t){toasting=false;return;}e.textContent=t;e.classList.add('on');setTimeout(()=>{e.classList.remove('on');setTimeout(next,350);},2600);})();}
+function check(){
+ const t=st();if(C){t.maxMoney=Math.max(t.maxMoney,C.money);C.peak=Math.max(C.peak||0,C.money);}
+ for(let pass=0;pass<2;pass++){
+  for(const[id,name,,ok]of ACH)if(!S.got[id]&&ok(t)){S.got[id]=1;toast('Достижение: '+name);}
+  for(const[id,x]of Object.entries(SETS))if(x.earn&&S.got[x.earn]&&!S.own[id]){S.own[id]=1;toast('Новые кости: '+x.name);}}
+ if(C)for(let i=C.unlocked;i<4;i++){const n=VENUES[i].need;if(C.unlocked===i&&C.wins>=n.wins&&C.rep>=n.rep&&C.peak>=n.money){C.unlocked=i+1;toast('Открыто: '+VENUES[i].name);}}
+}
+
+/* ---- итоги раундов и матчей ---- */
+const baseRound=noteRound,baseMatch=noteMatch;
+noteRound=function(){
+ const m=S.match;if(!m||m.counted===m.round||!resultKey())return;
+ st().combos[E.evaluate(m.p).rank]++;
+ if(m.phase==='over'){const t=st();if(m.wins[0]===2){if(m.wins[1])t.hard++;else t.clean++;t.bigWin=Math.max(t.bigWin,m.bank/2+(m.bonus||0));}}
+ baseRound();check();save();
+};
+noteMatch=function(id,won,bank){
+ baseMatch(id,won,bank);
+ if(mode!=='career'||!S.match)return;
+ const c=CHAR[id],m=S.match;
+ if(won){const first=!C.beaten[id];C.beaten[id]=(C.beaten[id]||0)+1;C.wins++;C.rep+=[5,10,16,26][c.v]*(first?2:1);
+  if(!m.cup){m.bonus=m.stake;C.money+=m.bonus;}}
+ else{C.losses++;C.rep=Math.max(0,C.rep-[1,2,4,6][c.v]);}
+ if(m.cup)cupResult(won);
+ check();
+};
+
+/* ---- турниры ---- */
+const CUPS=[
+ {id:'c0',name:'Кубок корчмаря',size:4,v:0,fee:15,stake:3,prize:90,second:0,wins:3,rep:15},
+ {id:'c1',name:'Дорожный круг',size:8,v:1,fee:50,stake:10,prize:400,second:120,wins:8,rep:40},
+ {id:'c2',name:'Купеческий заклад',size:4,v:2,fee:200,stake:35,prize:900,second:250,wins:18,rep:90},
+ {id:'c3',name:'Княжий турнир',size:8,v:3,fee:600,stake:100,prize:5000,second:1500,wins:30,rep:200}];
+const cupOpen=c=>C.unlocked>c.v&&C.wins>=c.wins;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* матч двух компьютерных соперников: те же стратегии и честные броски */
+function simulate(a,b){
+ const w=[0,0];let guard=0;
+ while(w[0]<2&&w[1]<2&&guard++<40){
+  const x=five(),y=five(),redo=(d,m)=>{const n=five();return d.map((v,i)=>m>>i&1?n[i]:v);};
+  const x2=redo(x,E.aiMask(a,y,x,rng)),y2=redo(y,E.aiMask(b,x2,y,rng)),r=E.compare(x2,y2);if(r)w[r>0?0:1]++;}
+ return {winner:w[0]>=w[1]?a:b,score:`${w[0]}:${w[1]}`};
+}
+function cupStart(cup){
+ if(C.tour||C.match||C.money<cup.fee+cup.stake||!cupOpen(cup))return;
+ C.money-=cup.fee;
+ const pool=shuffle(Object.keys(CHAR).filter(id=>CHAR[id].v<=cup.v&&CHAR[id].v>=cup.v-1)).concat(shuffle(Object.keys(CHAR).filter(id=>CHAR[id].v<cup.v-1||CHAR[id].v===cup.v+1)));
+ C.tour={id:cup.id,rounds:[shuffle(['you',...pool.slice(0,cup.size-1)])],results:[],done:null};view='bracket';save();render();
+}
+const cupOf=()=>CUPS.find(c=>c.id===C.tour.id);
+const rivalIn=list=>{const i=list.indexOf('you');return i<0?null:list[i^1];};
+/* закрывает круг: остальные пары играют между собой */
+function advance(youWon){
+ const t=C.tour,list=t.rounds[t.rounds.length-1],next=[],res=[];
+ for(let i=0;i<list.length;i+=2){const a=list[i],b=list[i+1];
+  if(a==='you'||b==='you'){const rival=a==='you'?b:a;next.push(youWon?'you':rival);res.push(youWon?'you':rival);}
+  else{const r=simulate(a,b);next.push(r.winner);res.push(r.winner);}}
+ t.rounds.push(next);t.results.push(res);return next;
+}
+function cupResult(won){
+ const t=C.tour;if(!t||t.done)return;const cup=cupOf();let next=advance(won);
+ if(!won){const second=next.length===1;while(next.length>1)next=advance(false);
+  t.done={place:second?2:0,prize:second?cup.second:0};C.money+=t.done.prize;}
+ else if(next.length===1){t.done={place:1,prize:cup.prize};C.money+=cup.prize;C.rep+=cup.rep;const s=st();s.cups++;s.cupIds[cup.id]=1;if(cup.size===8)s.cups8++;toast(`Турнир выигран: ${cup.prize} талеров`);}
+}
+function cupPlay(){
+ const t=C.tour;if(!t||t.done||C.match)return;const cup=cupOf(),id=rivalIn(t.rounds[t.rounds.length-1]);
+ if(C.money<1){C.money=1;toast('Устроитель одолжил монету на ставку');}
+ begin(id,Math.min(cup.stake,C.money),cup.id);
+}
+
+/* ---- переключение режимов ---- */
+function reset(){gen++;busy=false;selected=0;note='';fxClear();hush();}
+function setTheme(){
+ const v=mode==='career'?VENUES[C.match?CHAR[C.match.opp].v:view==='venue'||view==='opp'?C.venue:view==='bracket'&&C.tour?cupOf().v:Math.min(C.venue,C.unlocked-1)].theme:null;
+ if(window.venueTheme!==v){window.venueTheme=v;$('themeCss').textContent=theme().css;resize();}
+}
+function go(m){
+ if(mode!==m){reset();mode=m;shown=resultKey();}
+ atMain=false;setTheme();syncDice();if(resultKey())noteRound();render();
+}
+function begin(id,stakeValue,cup){
+ reset();if(!E.newMatch(S,id,stakeValue))return;
+ if(cup)S.match.cup=cup;shown='';raise=0;save();setTheme();syncDice();render();resize();greet();askMotion();
+}
+const leaveQuick=()=>{if(mode!=='quick'){reset();mode='quick';window.venueTheme=null;$('themeCss').textContent=theme().css;resize();shown=resultKey();syncDice();}};
+
+/* ---- экраны ---- */
+const h=(tag,cls,html,fn)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;if(fn)e.onclick=()=>{audio();fn();};return e;};
+const btn=(text,fn,alt,dis)=>{const b=h('button','btn'+(alt?' alt':''),text,fn);b.disabled=!!dis;return b;};
+const stars=n=>'◆'.repeat(n)+'◇'.repeat(5-n);
+const show=(next,extra)=>{view=next;if(extra!==undefined)pick=extra;setTheme();syncDice();render();$('careerCard').scrollTop=0;const c=$('careerCard');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');};
+function needText(i){const n=VENUES[i].need;return [`побед ${Math.min(C.wins,n.wins)}/${n.wins}`,`репутация ${Math.min(C.rep,n.rep)}/${n.rep}`,`капитал ${Math.min(C.peak||0,n.money)}/${n.money}`].join(', ');}
+function renderCareer(){
+ const box=$('careerCard');box.textContent='';const add=(...x)=>box.append(...x),row=(...x)=>{const r=h('div','row');r.append(...x);add(r);};
+ const purse=()=>h('p','purse',`<span>Кошель <b>${coins(C.money)}</b></span><span>Репутация <b>${C.rep}</b></span><span>Победы <b>${C.wins}</b></span>`);
+ if(view==='bracket'&&!C.tour)view='cups';
+ if(view==='hub'){
+  add(h('h2','','Путь игрока'),purse());
+  VENUES.forEach((v,i)=>{const open=i<C.unlocked,b=h('button','venue v'+i,`<b>${v.name}</b><span>${v.about}</span><small>${open?`Побеждено: ${Object.keys(CHAR).filter(id=>CHAR[id].v===i&&C.beaten[id]).length} из ${Object.keys(CHAR).filter(id=>CHAR[id].v===i).length}`:'Закрыто. Нужно: '+needText(i)}</small>`,()=>{C.venue=i;save();show('venue');});b.disabled=!open;add(b);});
+  if(C.money<10)add(h('p','',`Кошель пуст? Корчмарь всегда найдёт работу.`),btn('Наколоть дров (+20 талеров)',()=>{C.money+=20;C.chores++;save();render();}));
+  row(btn(C.tour&&!C.tour.done?'Вернуться на турнир':'Турниры',()=>show(C.tour?'bracket':'cups')),btn('В меню',()=>{atMain=true;render();},true));
+ }else if(view==='venue'){
+  add(h('h2','',VENUES[C.venue].name),purse());
+  const grid=h('div','cards');
+  for(const[id,c]of Object.entries(CHAR)){if(c.v!==C.venue)continue;
+   const b=h('button','who-card',`${WHO[id].art}<b>${fullName(id)}</b><span>${c.role}</span><i>${stars(c.skill)}</i><small>ставка ${c.min}–${c.max}</small>${C.beaten[id]?'<em>побеждён</em>':''}`,()=>{C.stake=c.min;show('opp',id);});grid.append(b);}
+  add(grid);row(btn('Назад',()=>show('hub'),true));
+ }else if(view==='opp'){
+  const c=CHAR[pick],rec=(st().by[pick]||[0,0]),top=Math.min(c.max,C.money);
+  C.stake=Math.max(c.min,Math.min(C.stake||c.min,Math.max(c.min,top)));
+  add(h('div','bio',`${WHO[pick].art}<h2>${fullName(pick)}</h2><p><i>${c.role}. ${c.temper} нрав.</i></p><p>${c.bio}</p><p><b>Манера:</b> ${c.style}.</p><p><b>Мастерство:</b> ${stars(c.skill)}<br><b>Ваш счёт:</b> ${rec[0]} : ${rec[1]}</p>`));
+  if(C.money<c.min)add(h('p','warn',`За этот стол садятся от ${coins(c.min)}.`));
+  else{const step=Math.max(1,Math.round((c.max-c.min)/10)),w=h('div','step');w.style.justifyContent='center';
+   w.append('Ставка: ',btn('−',()=>{C.stake=Math.max(c.min,C.stake-step);render();},true),h('output','',C.stake),btn('+',()=>{C.stake=Math.min(top,C.stake+step);render();},true));add(w,h('p','hint',`За победу: банк и ещё ${coins(C.stake)} от зрителей.`));}
+  row(btn('Сесть за стол',()=>begin(pick,C.stake),false,C.money<c.min),btn('Назад',()=>show('venue'),true));
+ }else if(view==='cups'){
+  add(h('h2','','Турниры'),purse());
+  for(const c of CUPS){const open=cupOpen(c),b=h('button','venue v'+c.v,`<b>${c.name}</b><span>${c.size} участников. Взнос ${c.fee}, ставка стола ${c.stake}.</span><small>${open?`Победителю ${c.prize}${c.second?', за второе место '+c.second:''} талеров`:`Закрыто. Нужно: ${VENUES[c.v].name.toLowerCase()} и ${c.wins} побед`}${st().cupIds[c.id]?' · кубок взят':''}</small>`,()=>cupStart(c));b.disabled=!open||C.money<c.fee+c.stake;add(b);}
+  add(h('p','hint','Взнос списывается сразу. Матчи идут по обычным правилам: ставка стола и повышения из вашего кошеля.'));row(btn('Назад',()=>show('hub'),true));
+ }else if(view==='bracket'){
+  const t=C.tour,cup=cupOf(),n=cup.size===8?['Четвертьфинал','Полуфинал','Финал','Победитель']:['Полуфинал','Финал','Победитель'];
+  add(h('h2','',cup.name),purse());const br=h('div','bracket');
+  n.forEach((label,i)=>{const col=h('div','col',`<h3>${label}</h3>`),list=t.rounds[i]||Array(cup.size>>i).fill(null);
+   for(let j=0;j<list.length;j+=2){const pair=h('div','pair');for(const id of list.slice(j,j+2)){const won=id&&t.rounds[i+1]&&t.rounds[i+1].includes(id);pair.append(h('div','slot'+(id==='you'?' you':'')+(won?' won':t.rounds[i+1]&&id?' out':''),id==='you'?'Вы':id?fullName(id):'…'));}col.append(pair);}
+   br.append(col);});
+  add(br);
+  if(t.done){add(h('p','result',t.done.place===1?`Кубок ваш. Приз: ${coins(t.done.prize)}.`:t.done.place===2?`Второе место. Приз: ${coins(t.done.prize)}.`:'Вы выбыли из турнира.'));row(btn('Покинуть турнир',()=>{C.tour=null;save();show('hub');}));}
+  else row(btn('Играть: '+fullName(rivalIn(t.rounds[t.rounds.length-1])),cupPlay),btn('В меню',()=>{atMain=true;render();},true));
+ }
+}
+const baseMenu=renderMenu;
+renderMenu=function(){
+ if(window.NETLINK){$('career').classList.remove('on');return baseMenu();}
+ $('mCont').disabled=!C;
+ if(mode==='career'){
+  $('main').classList.toggle('on',atMain);$('menu').classList.remove('on');
+  const on=!atMain&&!S.match;$('career').classList.toggle('on',on);if(on)renderCareer();
+  $('mQuick').textContent='Быстрая игра';return;
+ }
+ $('career').classList.remove('on');$('mQuick').textContent=quick.match?'Быстрая игра (продолжить)':'Быстрая игра';baseMenu();
+};
+const baseRender=render;
+render=function(){
+ baseRender();
+ if(window.NETLINK||mode!=='career')return;
+ const m=S.match;$('oppName').dataset.id&&m&&($('oppName').title=fullName(m.opp));
+ if(!m||busy)return;
+ if(m.phase==='over'){const c=$('controls');c.textContent='';
+  if(m.wins[0]===2&&m.bonus)$('msg').textContent=`Матч выигран! Банк ${coins(m.bank)} и ${coins(m.bonus)} от зрителей.`;
+  c.append(btn('Дальше',()=>{const cup=m.cup;reset();C.match=null;save();show(cup?'bracket':'venue');}));}
+ check();
+};
+$('quit').onclick=()=>{if(!confirm('Сдаться? Внесённые ставки пропадут.'))return;const cup=S.match.cup;reset();noteMatch(S.match.opp,false,0);E.forfeit(S);if(mode==='career')view=cup?'bracket':'venue';save();setTheme();syncDice();render();};
+$('mCont').onclick=()=>{if(!C)return;audio();ambience();if(C.match)view=C.match.cup?'bracket':'venue';go('career');};
+$('mNew').onclick=()=>{if(C&&!confirm('Начать карьеру заново? Прежняя карьера будет заменена.'))return;audio();ambience();
+ if(C)try{localStorage.setItem(CKEY+'-previous',JSON.stringify(C));}catch(e){}
+ reset();C=fresh();view='hub';mode='career';shown='';window.venueTheme=null;go('career');save();};
+$('mQuick').onclick=()=>{audio();ambience();leaveQuick();atMain=false;render();};
+for(const id of['mNet','mHot'])if($(id))$(id).addEventListener('click',leaveQuick,true);
+
+/* ---- коллекция ---- */
+function preview(id){
+ const c=h('canvas');c.width=c.height=112;const g=c.getContext('2d'),x=SETS[id],base=x.base||theme().dice[0],P=(a,b)=>[56+a*46,56+b*46];
+ g.fillStyle=`rgb(${base})`;g.beginPath();g.roundRect?g.roundRect(8,8,96,96,18):g.rect(8,8,96,96);g.fill();
+ if(x.base)decorateFace(g,P,{id},5,1);
+ for(const[a,b]of PIPS[5]){g.beginPath();g.arc(...P(a*.5,b*.5),8,0,7);g.fillStyle=x.pip||theme().pips[0];g.fill();}
+ return c;
+}
+function renderColl(){
+ const box=$('collList');box.textContent='';$('collMoney').textContent=C?coins(C.money):'карьера не начата';
+ for(const[id,x]of Object.entries(SETS)){
+  const own=S.own[id],on=(S.skin||'table')===id,item=h('div','set'+(on?' on':''));
+  const action=own?btn(on?'Выбраны':'Выбрать',()=>{S.skin=id;if(C)C.skin=id;save();draw();renderColl();},!on,on)
+   :x.price===null?btn('Только наградой',()=>{},true,true)
+   :btn(`Купить за ${x.price}`,()=>{if(!C||C.money<x.price||!confirm(`Купить «${x.name}» за ${coins(x.price)}?`))return;C.money-=x.price;S.own[id]=1;check();save();render();renderColl();},false,!C||C.money<x.price||!!C.match);
+  item.append(preview(id),h('div','',`<b>${x.name}</b><small>${x.about}</small>`),action);box.append(item);
+ }
+}
+$('mColl').onclick=()=>{renderColl();$('coll').classList.add('on');};
+$('closeColl').onclick=()=>$('coll').classList.remove('on');
+
+/* ---- статистика и достижения ---- */
+renderBook=function(){
+ check();const t=st(),n=t.wins+t.losses,total=t.combos.reduce((a,b)=>a+b,0),row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+ const beaten=Object.keys(CHAR).filter(id=>(t.by[id]||[0])[0]>0);
+ $('bookBody').innerHTML='<table class="stats">'+row('Сыграно матчей',n)+row('Победы / поражения',`${t.wins} / ${t.losses}`)+row('Процент побед',n?Math.round(t.wins/n*100)+'%':'—')+
+  row('Самая длинная серия',t.record)+row('Максимальный капитал в карьере',coins(t.maxMoney))+row('Самый крупный выигрыш',coins(t.bigWin))+row('Выиграно турниров',t.cups)+
+  row('Лучшая комбинация',t.best?`${t.best.name} (${t.best.dice.join(' ')})`:'—')+'</table><h3>Комбинации в ваших раундах</h3>'+
+  t.combos.map((c,i)=>`<div class="bar"><span>${E.NAMES[i]}</span><i><u style="width:${total?c/total*100:0}%"></u></i><b>${total?(c/total*100).toFixed(1):0}%</b></div>`).join('')+
+  `<h3>Побеждённые соперники: ${beaten.length} из ${Object.keys(CHAR).length}</h3><p>${beaten.map(fullName).join(', ')||'Пока никого.'}</p>`+
+  `<h3>Достижения: ${ACH.filter(a=>S.got[a[0]]).length} из ${ACH.length}</h3>`+ACH.map(([id,name,about])=>`<div class="ach${S.got[id]?' on':''}"><b>${name}</b><small>${about}</small></div>`).join('');
+};
+$('mStats').onclick=()=>{renderBook();$('chronicle').classList.add('on');};
+
+/* ---- тихая лютня в меню и богатых залах ---- */
+setInterval(()=>{
+ if(!AC||AC.state!=='running'||!S.sound||S.amb===false||S_bye||document.hidden||Math.random()>.55)return;
+ if(!(atMain||(mode==='career'&&C&&(window.venueTheme==='v2'||window.venueTheme==='v3'))))return;
+ const scale=[147,175,196,220,262,294,349,392],f=scale[Math.floor(Math.random()*scale.length)];
+ tone(f,0,1.3,.035,'triangle');tone(f*2.003,0,.7,.012,'sine');if(Math.random()<.3)tone(scale[0],.02,1.8,.03,'triangle');
+},520);
+
+window.career={cupStart,cupPlay,begin,get state(){return C;},get mode(){return mode;},CHAR,VENUES,CUPS,SETS,ACH,simulate,check};
+if(window.NETMODE){for(const i of['mCont','mNew','mColl','mStats'])$(i).style.display='none';}
+check();render();
+})();
+</script>
 <script src="qr.js"></script>
 <script src="jsqr.js"></script>
 <script src="table.js"></script>
 <script src="p2p.js"></script>
+<script src="hot.js"></script>
 <button class="btn" id="upd" hidden style="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);z-index:9">Обновить игру</button>
 <script>
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){

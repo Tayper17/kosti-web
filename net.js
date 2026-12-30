@@ -57,12 +57,13 @@ async function apply(v){
 }
 doRoll=()=>{if(V&&V.myTurn&&V.phase==='roll'&&V.online&&!busy)send('roll');};
 $('quit').onclick=()=>{if(confirm('Сдать матч? Банк достанется сопернику.'))send('forfeit');};
-$('mNet').style.display='none';
+for(const i of['mNet','mHot','mCont','mNew','mQuick','mColl','mStats'])if($(i))$(i).style.display=i==='mQuick'?'':'none';
+$('mQuick').textContent='Вернуться к столу';$('mQuick').onclick=()=>{atMain=false;render();};
 $('mExit').textContent='Выйти из сети';
 $('mExit').onclick=()=>{if(P2P)location.reload();else if(/Electron/.test(navigator.userAgent))location.href='https://solo.invalid/';else{es.close();$('bye').classList.add('on');}};
 $('comeBack').onclick=()=>location.reload();
 S.match=null;atMain=false;selected=0;$('menu').style.display='none';
-const feed=v=>{queue=queue.then(()=>apply(v)).catch(x=>console.error(x));};
+const feed=v=>(queue=queue.then(()=>apply(v)).catch(x=>console.error(x)));
 if(P2P){P2P.listen(feed);return;}
 const es=new EventSource(api('/events'));
 es.onmessage=e=>feed(JSON.parse(e.data));
