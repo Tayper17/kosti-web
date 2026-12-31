@@ -31,11 +31,11 @@ function start(){
  const s=document.createElement('script');s.src='net.js';
  s.onload=()=>{const inner=render;render=function(){inner();
    $('oppName').textContent=`Игрок ${2-seat}: ${coins(T.money[1-seat])}`;
-   $('pHand').parentElement.firstElementChild.textContent=`Игрок ${seat+1}`;
+   $('pHand').closest('.plate').firstElementChild.textContent=`Игрок ${seat+1}`;
    $('money').textContent=coins(T.money[seat]);};
   if(V_ready())render();};
  const V_ready=()=>!!S.match;
  document.body.append(s);
 }
-btn.onclick=()=>{audio();ambience();start();};
+btn.onclick=()=>{audio();ambience();go('quick');reset();atMain=false;scr='table';start();};
 })();
